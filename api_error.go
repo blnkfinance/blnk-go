@@ -354,7 +354,10 @@ func ParseApiErrorBody(body []byte) (legacyError string, detail *ApiErrorDetail)
 		return "", nil
 	}
 
-	if payload.ErrorDetail != nil && payload.ErrorDetail.Code != "" && payload.ErrorDetail.Message != "" {
+	if payload.ErrorDetail != nil && payload.ErrorDetail.Code != "" {
+		if payload.ErrorDetail.Message == "" {
+			payload.ErrorDetail.Message = payload.Error
+		}
 		return payload.Error, payload.ErrorDetail
 	}
 
