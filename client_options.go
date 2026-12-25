@@ -4,12 +4,15 @@ import "time"
 
 type ClientOption func(*Client)
 
+// WithLogger sets the client's logger. A nil logger disables logging.
 func WithLogger(logger Logger) ClientOption {
 	return func(c *Client) {
+		if logger == nil {
+			logger = nopLogger{}
+		}
 		c.options.Logger = logger
 	}
 }
-
 func WithRetry(count int) ClientOption {
 	return func(c *Client) {
 		c.options.RetryCount = count

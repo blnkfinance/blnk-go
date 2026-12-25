@@ -26,3 +26,9 @@ func NewDefaultLogger() *DefaultLogger {
 		logger: log.Default(),
 	}
 }
+
+// nopLogger discards all messages.
+type nopLogger struct{}
+
+func (nopLogger) Info(string)  {}
+func (nopLogger) Error(string) {}
